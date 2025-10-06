@@ -1,0 +1,16 @@
+# Python / venv
+venv/
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.DS_Store
+
+# Secrets & local config
+.env
+*.env
+
+# Data (keep only tiny samples)
+data/pdfs/
+data/tmp/
