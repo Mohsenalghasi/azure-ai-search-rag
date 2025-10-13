@@ -1,16 +1,28 @@
-# Python / venv
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+dist/
+build/
 
-# Editors / OS
-.vscode/
-.DS_Store
-
-# Secrets & local config
+# Envs & secrets
 .env
-*.env
+.env.*
+.venv/
+venv/
 
-# Data (keep only tiny samples)
-data/pdfs/
-data/tmp/
+# Editors/OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.sample.json
+
+# Logs & local data
+*.log
+data/
+run.log
+
+# Azure
+.azure/
