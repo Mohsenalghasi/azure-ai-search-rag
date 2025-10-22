@@ -1,19 +1,11 @@
-﻿# Python
-.venv/
+﻿.venv/
 venv/
 __pycache__/
 *.pyc
-
-# Local data (don’t push PDFs)
 data/pdfs/*
 !data/pdfs/.keep
-
-# Secrets
 .env
 .env.*
-*.key
-
-# OS/editor noise
 .DS_Store
 Thumbs.db
 .vscode/
