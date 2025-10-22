@@ -1,0 +1,9 @@
+azure-storage-blob>=12.21.0
+requests>=2.31.0
+pypdf>=3.17.1
+tiktoken>=0.7.0
+python-dotenv>=1.0.0
+
+# API (if/when you wire it)
+fastapi>=0.104.1
+uvicorn>=0.24.0

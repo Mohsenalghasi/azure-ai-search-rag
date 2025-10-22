@@ -1,28 +1,19 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-
-# Envs & secrets
-.env
-.env.*
+﻿# Python
 .venv/
 venv/
+__pycache__/
+*.pyc
 
-# Editors/OS
+# Local data (don’t push PDFs)
+data/pdfs/*
+!data/pdfs/.keep
+
+# Secrets
+.env
+.env.*
+*.key
+
+# OS/editor noise
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.sample.json
-
-# Logs & local data
-*.log
-data/
-run.log
-
-# Azure
-.azure/
+.vscode/
