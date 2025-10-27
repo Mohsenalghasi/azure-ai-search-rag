@@ -36,3 +36,10 @@ Thumbs.db
 .env.*
 !.env.example
 !env.sample
+
+# Local secrets / environment
+.env
+.env.*
+.env~
+!.env.example
+!env.sample
