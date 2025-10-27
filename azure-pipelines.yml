@@ -1,0 +1,52 @@
+# azure-pipelines.yml
+# CI pipeline: make sure backend and frontend both build
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: "ubuntu-latest"
+
+variables:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "18"
+
+stages:
+- stage: BuildAndValidate
+  displayName: "Build & Validate RAG Assistant"
+  jobs:
+  - job: backend_build
+    displayName: "Backend (FastAPI) setup & import check"
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: "$(PYTHON_VERSION)"
+        addToPath: true
+
+    - script: |
+        python --version
+        pip install --upgrade pip
+        pip install -r requirements.txt
+      displayName: "Install backend dependencies"
+
+    # quick sanity check: does the server import without crashing?
+    # this will fail if config imports blow up in CI because of missing secrets.
+    # that's OK right now. later we'll mock env vars.
+    - script: |
+        python -c "import backend.server; print('FastAPI import OK')"
+      displayName: "Import backend.server"
+
+  - job: frontend_build
+    displayName: "Frontend (React) build"
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: "$(NODE_VERSION)"
+
+    - script: |
+        cd frontend
+        npm install
+        npm run build
+      displayName: "Install and build frontend"
