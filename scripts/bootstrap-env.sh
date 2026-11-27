@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Note: do not run this with "bash -x" or save its output to a log file.
+# The trace prints the service principal secret in plain text.
 export MSYS_NO_PATHCONV=1
 RG_NAME="protoguide-rg"
 PREFIX="protoguide-westus2"
