@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend-check:
-    name: Backend (FastAPI) setup & import check
+    name: Backend tests
     runs-on: ubuntu-latest
 
     steps:
@@ -22,15 +22,11 @@ jobs:
 
       - name: Install backend deps
         run: |
-          python -m venv .venv
-          source .venv/bin/activate
-          pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
 
-      - name: Import smoke test (FastAPI server loads?)
-        run: |
-          source .venv/bin/activate
-          python -c "import backend.server as s; print('✅ backend OK')"
+      - name: Run tests
+        run: PYTHONPATH=. pytest -q
 
   frontend-build:
     name: Frontend (React) build
