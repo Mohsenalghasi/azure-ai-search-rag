@@ -1,4 +1,4 @@
-﻿from dotenv import load_dotenv
+from dotenv import load_dotenv
 import os, json, requests, pathlib
 
 # load .env from project root

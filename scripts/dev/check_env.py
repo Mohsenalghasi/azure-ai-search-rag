@@ -1,4 +1,4 @@
-﻿from dotenv import load_dotenv
+from dotenv import load_dotenv
 import os, pathlib
 load_dotenv(pathlib.Path(".env").resolve(), override=True)
 for k in ["AZURE_SEARCH_ENDPOINT","AZURE_SEARCH_API_KEY","AZURE_SEARCH_INDEX",

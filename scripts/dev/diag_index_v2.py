@@ -1,4 +1,4 @@
-﻿from dotenv import load_dotenv
+from dotenv import load_dotenv
 import os, json, requests, pathlib
 load_dotenv(pathlib.Path(".env").resolve(), override=True)
 
