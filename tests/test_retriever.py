@@ -50,3 +50,11 @@ def test_parse_hits_reads_scores():
 def test_parse_hits_without_ranker_gives_none():
     hit = parse_hits({"value": [{"content": "x", "@search.score": 1.2}]})[0]
     assert hit["rerank_score"] is None
+
+
+def test_eval_counts_first_relevant_rank():
+    from scripts.eval_retrieval import first_hit_rank
+
+    hits = [{"source": "a.pdf", "page": 1}, {"source": "b.pdf", "page": 7}]
+    assert first_hit_rank(hits, [{"source": "b.pdf", "page": 7}]) == 2
+    assert first_hit_rank(hits, [{"source": "c.pdf", "page": 1}]) is None
