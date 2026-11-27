@@ -1,10 +1,13 @@
+# backend/answerer.py
+# Builds the prompt context from retrieved chunks and calls the chat model.
+# The full flow (retrieve, rerank, gate, answer) lives in qa_pipeline.py.
+
 import requests
 from typing import List, Dict
 import backend.config as cfg
-import backend.retriever as retriever
 
 
-def _build_context(chunks: List[Dict], max_chars: int = 8000) -> str:
+def build_context(chunks: List[Dict], max_chars: int = 8000) -> str:
     """
     Build the augmented context for the LLM:
     - Take the top retrieved chunks from retriever
@@ -38,7 +41,7 @@ def _build_context(chunks: List[Dict], max_chars: int = 8000) -> str:
     return "\n\n-----\n\n".join(parts)
 
 
-def _call_llm(question: str, context: str) -> str:
+def call_llm(question: str, context: str) -> str:
     """
     Call your Azure OpenAI chat deployment (gpt-4o-mini) to generate the final answer.
 
@@ -93,48 +96,3 @@ def _call_llm(question: str, context: str) -> str:
 
     data = r.json()
     return data["choices"][0]["message"]["content"].strip()
-
-
-def answer_question(question: str, top_k: int = 5) -> dict:
-    """
-    This is the full RAG pipeline:
-    R = retrieve relevant chunks from your search index
-    A = build context block from those chunks
-    G = generate final answer using LLM
-
-    We return both:
-    - final answer text (with inline citations)
-    - source list (for your frontend to show 'Sources')
-    """
-    # R
-    chunks = retriever.retrieve_chunks(question, top_k=top_k)
-
-    # A
-    context_block = _build_context(chunks)
-
-    # G
-    final_answer = _call_llm(question, context_block)
-
-    # Return answer + debug info
-    return {
-        "answer": final_answer,
-        "sources": [
-            {
-                "source": c.get("source", ""),
-                "page": c.get("page", None),
-                "score": c.get("score", 0.0)
-            }
-            for c in chunks
-        ]
-    }
-
-
-# manual test helper (run: python backend/answerer.py)
-if __name__ == "__main__":
-    q = "How do I isolate the main valve before maintenance?"
-    out = answer_question(q, top_k=5)
-    print("ANSWER:\n")
-    print(out["answer"])
-    print("\nSOURCES:\n")
-    for s in out["sources"]:
-        print("-", s)

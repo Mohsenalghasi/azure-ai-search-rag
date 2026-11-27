@@ -241,6 +241,14 @@ def ensure_index():
                  "hnswParameters": {"m": 4, "efConstruction": 400, "efSearch": 500, "metric": "cosine"}}
             ],
             "profiles": [{"name": "vprofile", "algorithm": "halgo"}]
+        },
+        # Semantic ranker config, used by backend/reranker.py.
+        # Needs Basic tier or higher with the semantic ranker enabled.
+        "semantic": {
+            "configurations": [{
+                "name": "default",
+                "prioritizedFields": {"prioritizedContentFields": [{"fieldName": "content"}]}
+            }]
         }
     }
 
